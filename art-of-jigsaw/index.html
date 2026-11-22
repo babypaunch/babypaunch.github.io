@@ -14,10 +14,17 @@
     #signin[hidden], #photo-picker[hidden] { display: none; }
     #signin:focus-visible, #photo-picker:focus-visible { outline: 3px solid #ffd064; outline-offset: 3px; }
     #status { position: fixed; top: .5rem; left: .5rem; margin: 0; font-size: .85rem; }
+    .rotate-device { display: none; }
+    @media (aspect-ratio < 1/1) {
+      body > :is(main, button, #status) { visibility: hidden; }
+      body > main > canvas { visibility: hidden !important; }
+      .rotate-device { display: grid; place-content: center; gap: .5rem; position: fixed; inset: 0; z-index: 10; margin: 0; padding: 1rem; text-align: center; background: #09182b; }
+    }
     @media (pointer: coarse) { canvas { touch-action: none; } }
   </style>
 </head>
 <body>
+  <p class="rotate-device" role="status">기기를 가로로 돌려주세요. <span lang="en">Rotate your device to landscape.</span></p>
   <main>
     <canvas id="loadingCanvas" width="800" height="600" aria-hidden="true"></canvas>
     <canvas id="canvas" width="1280" height="850" tabindex="0" aria-label="Art Of Jigsaw game"></canvas>
@@ -49,7 +56,7 @@
       if ([32, 37, 38, 39, 40].includes(event.keyCode) && event.target === Module.canvas) event.preventDefault();
     });
   </script>
-  <script src="game.js?v=0764fa69-1672-413a-9f95-8c930166eb22"></script>
+  <script src="game.js?v=62eb968f-8c09-4c20-8ec4-465bfe412e78"></script>
   <script async src="love.js" onload="Love(Module)"></script>
   <script type="module" src="bridge.js?v=18"></script>
 </body>
