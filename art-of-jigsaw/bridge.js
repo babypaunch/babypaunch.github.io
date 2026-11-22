@@ -223,6 +223,12 @@ async function gate(request) {
     body: JSON.stringify(body),
   });
   if (response.status === 401) { auth.authStore.clear(); showSignIn(); throw new Error('Session expired. Sign in again.'); }
+  if (response.status === 429) {
+    const { retryAfter } = await response.json().catch(() => ({}));
+    if (Number.isInteger(retryAfter) && retryAfter > 0) {
+      throw new Error(`Wait ${retryAfter} seconds before starting a new puzzle.`);
+    }
+  }
   if (!response.ok) throw new Error(`Puzzle service returned ${response.status}.`);
   const payload = await response.json();
   if (!Array.isArray(payload.pieces) || payload.pieces.length !== body.cols * body.rows) {
@@ -238,14 +244,26 @@ async function gate(request) {
   result('gate', action, true);
 }
 
+const MET_PREVIEW_BATCH = 12;
+const metItems = new Map();
+
+async function metItem(id) {
+  if (metItems.has(id)) return metItems.get(id);
+  const response = await fetch(`${metUrl}/objects/${id}`);
+  if (!response.ok) throw new Error(`The Met returned ${response.status}.`);
+  const item = await response.json();
+  if (item.objectID !== id) throw new Error('Invalid artwork response.');
+  metItems.set(id, item);
+  if (metItems.size > 256) metItems.delete(metItems.keys().next().value);
+  return item;
+}
+
 async function met(request) {
   const [action, argument] = request.split('\t');
   if (action === 'download') {
     const id = Number(argument);
     if (!Number.isSafeInteger(id) || id <= 0) throw new Error('Invalid artwork ID.');
-    const itemResponse = await fetch(`${metUrl}/objects/${id}`);
-    if (!itemResponse.ok) throw new Error(`The Met returned ${itemResponse.status}.`);
-    const item = await itemResponse.json();
+    const item = await metItem(id);
     if (item.objectID !== id || item.isPublicDomain !== true || !item.primaryImage) {
       throw new Error('Artwork is unavailable for download.');
     }
@@ -264,7 +282,8 @@ async function met(request) {
   const lines = [];
   let next = offset;
   let total = 0;
-  while (lines.length < 100 && next < 10000) {
+  let checked = 0;
+  while (lines.length < MET_PREVIEW_BATCH && checked < MET_PREVIEW_BATCH * 2 && next < 10000) {
     const params = new URLSearchParams({ hasImages: 'true', offset: String(next), limit: '100' });
     if (query) params.set('q', query); else params.set('isHighlight', 'true');
     const pageResponse = await fetch(`${metSearchUrl}?${params}`);
@@ -273,20 +292,22 @@ async function met(request) {
     total = page.total || 0;
     if (!page.objectIDs?.length) break;
     for (const id of page.objectIDs) {
+      if (lines.length >= MET_PREVIEW_BATCH || checked >= MET_PREVIEW_BATCH * 2) break;
       next += 1;
       if (installed.has(String(id))) continue;
+      checked += 1;
       try {
-        const itemResponse = await fetch(`${metUrl}/objects/${id}`);
-        if (!itemResponse.ok) continue;
-        const item = await itemResponse.json();
+        const item = await metItem(id);
         if (!item.isPublicDomain || !item.primaryImage || !item.primaryImageSmall) continue;
-        const imageResponse = await fetch(metImageUrl(item.primaryImageSmall));
-        if (!imageResponse.ok) continue;
-        write(`cache/met-${id}.jpg`, new Uint8Array(await imageResponse.arrayBuffer()));
+        const thumbnail = `cache/met-${id}.jpg`;
+        if (!fs().analyzePath(path(thumbnail)).exists) {
+          const imageResponse = await fetch(metImageUrl(item.primaryImageSmall));
+          if (!imageResponse.ok) continue;
+          write(thumbnail, new Uint8Array(await imageResponse.arrayBuffer()));
+        }
         lines.push([id, clean(item.title) || 'Untitled', clean(item.artistDisplayName) || '-'].join('\t'));
         installed.add(String(id));
       } catch { /* skip unavailable objects */ }
-      if (lines.length >= 100) break;
     }
     if (next >= total) break;
   }
