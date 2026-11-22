@@ -223,6 +223,10 @@ async function gate(request) {
     body: JSON.stringify(body),
   });
   if (response.status === 401) { auth.authStore.clear(); showSignIn(); throw new Error('Session expired. Sign in again.'); }
+  if (response.status === 403) {
+    const { code } = await response.json().catch(() => ({}));
+    if (code === 'ip_blocked') throw new Error('IP blocked. Contact babypaunch@gmail.com.');
+  }
   if (response.status === 429) {
     const { retryAfter } = await response.json().catch(() => ({}));
     if (Number.isInteger(retryAfter) && retryAfter > 0) {
