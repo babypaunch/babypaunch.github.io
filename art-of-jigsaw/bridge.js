@@ -1,5 +1,5 @@
 import PocketBase from './pocketbase.es.mjs';
-import { installNavigation, pixelRatioFor } from './navigation.mjs?v=5';
+import { installNavigation, pixelRatioFor } from './navigation.mjs?v=6';
 
 const localPreview = location.origin === 'http://127.0.0.1:8000';
 const auth = new PocketBase(localPreview ? `${location.origin}/__aoj/auth` : 'https://auth.babypaunch.com');
@@ -128,6 +128,7 @@ let lastViewport = '';
 let lastCanvasSize = '';
 let testModeReady = false;
 function syncViewport() {
+  navigation.syncMotion();
   const canvas = document.getElementById('canvas');
   const canvasSize = `${canvas.width}x${canvas.height}`;
   if (canvasSize !== lastCanvasSize) {

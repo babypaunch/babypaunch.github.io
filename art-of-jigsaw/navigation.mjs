@@ -72,7 +72,13 @@ export function installNavigation({canvas,viewport,read,write,ready,eventWindow=
   eventWindow.addEventListener('wheel',event=>{
     if (event.ctrlKey && event.target===canvas) block(event);
   },{passive:false,capture:true});
-  return {navigation,resize(){
+  const motion=eventWindow.matchMedia?.('(prefers-reduced-motion: reduce)');
+  let reduced;
+  return {navigation,syncMotion(){
+    if (!motion || !ready() || motion.matches===reduced) return;
+    reduced=motion.matches;
+    write('web-reduced-motion.txt',reduced?'1':'0');
+  },resize(){
     navigation.width=viewport.clientWidth;navigation.height=viewport.clientHeight;
     if (navigation.gesture) navigation.gesture.kind='blocked';
   }};
