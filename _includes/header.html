@@ -18,7 +18,7 @@
     <a href="{{ t.routes.policies }}" lang="en"{% if page.page_key == 'policies' or page.page_key == 'privacy' or page.page_key == 'accessibility' %} aria-current="page"{% endif %}>Policies</a>
     <a class="language-link" href="{{ page.language_url | default: other.routes[page.page_key] }}" lang="{{ other.lang }}" hreflang="{{ other.lang }}" aria-label="{{ other.language_switch_label }}">
       <span class="visually-hidden">{{ other.language_switch_label }}</span>
-      {% if other.lang == 'ko' %}
+      {% if t.lang == 'ko' %}
       <img class="language-flag" src="/assets/flags/kr.svg" width="640" height="480" alt="">
       {% else %}
       <img class="language-flag" src="/assets/flags/gb.svg" width="640" height="480" alt="">
