@@ -9,7 +9,7 @@
     main { position: fixed; inset: 0; width: 100vw; height: 100dvh; overflow: hidden; }
     main > canvas { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; }
     #loadingCanvas[hidden] { display: none; }
-    #canvas { visibility: hidden; }
+    #canvas { visibility: hidden; touch-action: none; }
     #signin, #photo-picker { position: fixed; padding: 0; border: 0; background: transparent; color: transparent; cursor: pointer; z-index: 2; }
     #signin[hidden], #photo-picker[hidden] { display: none; }
     #signin:focus-visible, #photo-picker:focus-visible { outline: 3px solid #ffd064; outline-offset: 3px; }
@@ -20,7 +20,6 @@
       body > main > canvas { visibility: hidden !important; }
       .rotate-device { display: grid; place-content: center; gap: .5rem; position: fixed; inset: 0; z-index: 10; margin: 0; padding: 1rem; text-align: center; background: #09182b; }
     }
-    @media (pointer: coarse) { canvas { touch-action: none; } }
   </style>
 </head>
 <body>
@@ -56,7 +55,7 @@
       if ([32, 37, 38, 39, 40].includes(event.keyCode) && event.target === Module.canvas) event.preventDefault();
     });
   </script>
-  <script src="game.js?v=14e0d358-8cfd-4ee3-a822-349f7c4353fb"></script>
+  <script src="game.js?v=792e968e-61ce-4b05-80fe-3b3f42b2f580"></script>
   <script async src="love.js" onload="Love(Module)"></script>
   <script type="module" src="bridge.js?v=21"></script>
 </body>
