@@ -10,8 +10,8 @@ if (localPreview) {
     ? `${location.origin}/__aoj/oauth-callback` : buildURL(path);
 }
 const gateUrl = localPreview
-  ? `${location.origin}/__aoj/gate/v1/programs/art-of-jigsaw/jigsaw/pieces`
-  : 'https://gate.babypaunch.com/v1/programs/art-of-jigsaw/jigsaw/pieces';
+  ? `${location.origin}/__aoj/gate/game/art-of-jigsaw/jigsaw/pieces`
+  : 'https://gate.babypaunch.com/game/art-of-jigsaw/jigsaw/pieces';
 const metUrl = localPreview
   ? `${location.origin}/__aoj/met`
   : 'https://collectionapi.metmuseum.org/public/collection/v1';
@@ -20,7 +20,7 @@ const metSearchUrl = localPreview
   : 'https://collectionapi.metmuseum.org/public/collection/v1.1/search';
 const metImageUrl = (url) => localPreview
   ? `${metUrl}/image?url=${encodeURIComponent(url)}`
-  : `https://gate.babypaunch.com/v1/programs/art-of-jigsaw/met/image?url=${encodeURIComponent(url)}`;
+  : `https://gate.babypaunch.com/game/art-of-jigsaw/met/image?url=${encodeURIComponent(url)}`;
 const signIn = document.getElementById('signin');
 const photoPicker = document.getElementById('photo-picker');
 const photoFile = document.getElementById('photo-file');
