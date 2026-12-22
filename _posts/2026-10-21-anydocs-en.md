@@ -6,7 +6,7 @@ title: I made anydocs just to open a text file
 description: An Android app that started with files that would not open and grew to include Markdown previews, search and editing that preserves the original.
 category: Making
 date: 2026-10-21 18:39:00 +0900
-last_modified_at: 2026-10-21 18:57:00 +0900
+last_modified_at: 2026-12-22 20:54:00 +0900
 permalink: /en/blog/anydocs/
 language_url: /blog/anydocs/
 alternate_ko: /blog/anydocs/
@@ -192,5 +192,71 @@ I checked Google Play Console and confirmed that `1.5.0`, version code `15`, was
 Open a `.md` document, use the text-editing button to change the source of its headings, lists or body, then save it as another file.
 
 Edited copies use `UTF-8`, with the same separation from the original and an editing limit of roughly one million characters.
+
+<hr>
+
+### <code>December 22, 2026</code> update: Why I kept two lines in view when skipping ahead by 15
+
+If I start on line 1 and move ahead 15 lines, I want to pick up at line 16.
+
+But I want the screen to start at line 14.
+
+Sometimes I just need a glance at how the previous sentence ended, and scrolling back up to do that gets old.
+
+I’m trying this out on my phone with a test build of `anydocs 1.9.5` that I haven’t submitted to Google Play yet.
+
+#### When one line takes up three
+
+I got tired of hunting down a separate file for each chapter, so I made it possible to read the text files in a ZIP in order.
+
+When I reopen the app, it takes me back to the last chapter with the line I was reading highlighted.
+
+At first, each swipe moved the text by a fraction of the screen height, so changing the font size changed how many lines I skipped.
+
+I added a setting for the number of lines per swipe, but long sentences still made me fall short.
+
+When a single line wrapped onto three lines on my phone, the app counted it as three.
+
+Now a line in the original file counts as one line, however large I make the text.
+
+Reading mode always keeps a line highlighted, and if I tap a different line, the next swipe counts from there.
+
+Say I set each swipe to move ahead 15 lines and leave two lines visible above the highlight.
+
+Starting on line 1, my first swipe puts line 14 at the top and highlights line 16.
+
+The next swipe counts 15 lines from line 16, putting line 29 at the top and highlighting line 31.
+
+Now I can check the previous sentence just by glancing up two lines.
+
+You can keep anywhere from zero to five lines in view above the highlight.
+
+#### What happens if I lift my finger now?
+
+Swiping up or down moves through the text by line, and swiping left or right changes chapters.
+
+It bothered me that I had to lift my finger to find out whether I’d swiped far enough.
+
+So I added a blue line that turns thick and green once I’ve swiped 30% of the height or width of the reading area.
+
+Lifting my finger while the line is green completes the swipe.
+
+If I change my mind, I can slide my finger back until the line turns blue and lift it to cancel.
+
+#### Keeping the things I use most within reach
+
+I can now star a chapter I want to revisit and open it directly without digging through the ZIP again.
+
+I don’t have to reopen that chapter just to remove it from my favorites, either.
+
+In Recent Files and Favorites, I can tap the trash icon to the right of a title and confirm the removal.
+
+The original file and my reading position stay intact.
+
+To free up space on the toolbar, I moved word wrap, bold text, line numbers and the privacy policy into Settings.
+
+I also wanted to change the language of the app’s menus without changing the language of my whole phone.
+
+The app starts in English, and I can tap the flag in the upper right to switch between English and Korean.
 
 <p class="article-summary"><strong>In one line:</strong> A simple Android app that makes text files easy to open, even without a file extension. It can also edit Markdown files.</p>
