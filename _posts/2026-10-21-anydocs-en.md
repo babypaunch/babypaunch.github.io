@@ -6,7 +6,7 @@ title: I made anydocs just to open a text file
 description: An Android app that started with files that would not open and grew to include Markdown previews, search and editing that preserves the original.
 category: Making
 date: 2026-10-21 18:39:00 +0900
-last_modified_at: 2026-12-22 20:54:00 +0900
+last_modified_at: 2026-12-24 02:12:31 +0900
 permalink: /en/blog/anydocs/
 language_url: /blog/anydocs/
 alternate_ko: /blog/anydocs/
@@ -258,5 +258,19 @@ To free up space on the toolbar, I moved word wrap, bold text, line numbers and 
 I also wanted to change the language of the app’s menus without changing the language of my whole phone.
 
 The app starts in English, and I can tap the flag in the upper right to switch between English and Korean.
+
+<hr>
+
+### <code>December 24, 2026</code> update: Why I went back to a percentage of the screen
+
+**Version 1.9.6 is the final version of anydocs.**
+
+Last time, I tried turning 15 lines of the original text at a time. Fifteen lines of short dialogue fit on one screen, but with larger type or long sentences wrapping onto several lines, they could easily fill more than a screen.
+
+So I went back to measuring each turn as a percentage of the reading area’s height. The default is 90%, adjustable from 1% to 100%.
+
+I kept the option to glance back at the previous sentence. Each turn highlights where to pick up reading near the top of the screen, with room for up to five lines above it.
+
+Page turns now carry you smoothly through long chapters. When you reopen a chapter, you’ll see your highlighted line and the lines above it again.
 
 <p class="article-summary"><strong>In one line:</strong> A simple Android app that makes text files easy to open, even without a file extension. It can also edit Markdown files.</p>
