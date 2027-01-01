@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Art Of Jigsaw</title>
   <style>
-    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #09182b; color: white; font: 16px system-ui, sans-serif; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #e6f7ff; color: #103852; font: 16px system-ui, sans-serif; }
     main { position: fixed; inset: 0; width: 100vw; height: 100dvh; overflow: hidden; }
     main > canvas { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; }
     #loadingCanvas[hidden] { display: none; }
     #canvas { visibility: hidden; touch-action: none; }
     #signin, #photo-picker { position: fixed; padding: 0; border: 0; background: transparent; color: transparent; cursor: pointer; z-index: 2; }
     #signin[hidden], #photo-picker[hidden] { display: none; }
-    #signin:focus-visible, #photo-picker:focus-visible { outline: 3px solid #ffd064; outline-offset: 3px; }
+    #signin:focus-visible, #photo-picker:focus-visible { outline: 3px solid #103852; outline-offset: 3px; }
     #status { position: fixed; top: .5rem; left: .5rem; margin: 0; font-size: .85rem; }
     .rotate-device { display: none; }
     @media (aspect-ratio < 1/1) {
       body > :is(main, button, #status) { visibility: hidden; }
       body > main > canvas { visibility: hidden !important; }
-      .rotate-device { display: grid; place-content: center; gap: .5rem; position: fixed; inset: 0; z-index: 10; margin: 0; padding: 1rem; text-align: center; background: #09182b; }
+      .rotate-device { display: grid; place-content: center; gap: .5rem; position: fixed; inset: 0; z-index: 10; margin: 0; padding: 1rem; text-align: center; background: #8fe3ff; }
     }
   </style>
 </head>
@@ -55,7 +55,7 @@
       if ([32, 37, 38, 39, 40].includes(event.keyCode) && event.target === Module.canvas) event.preventDefault();
     });
   </script>
-  <script src="game.js?v=2a3993a7-033a-4d25-9f42-102ed79cb05e"></script>
+  <script src="game.js?v=450c9345-504b-4060-ba42-28b3cd5d5139"></script>
   <script async src="love.js" onload="Love(Module)"></script>
   <script type="module" src="bridge.js?v=22"></script>
 </body>
