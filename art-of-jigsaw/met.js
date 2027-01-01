@@ -30,10 +30,10 @@ export function createMet({ read, write, exists, clean, localBase }) {
   const searchUrl = localBase ? `${localBase}/search` : `${collection}/v1.1/search`;
   const items = new Map();
 
-  async function metItem(id) {
+  async function metItem(id, signal) {
     if (!Number.isSafeInteger(id) || id <= 0) throw new Error('Invalid artwork ID.');
     if (items.has(id)) return items.get(id);
-    const response = await fetch(`${metUrl}/objects/${id}`);
+    const response = await fetch(`${metUrl}/objects/${id}`, { signal });
     if (!response.ok) throw new Error(`The Met returned ${response.status}.`);
     const item = await response.json();
     if (item.objectID !== id) throw new Error('Invalid artwork response.');
@@ -44,13 +44,23 @@ export function createMet({ read, write, exists, clean, localBase }) {
 
   return async function met(request) {
     const [action, argument] = request.split('\t');
-    if (action === 'download') {
+    if (action === 'download' || action === 'details') {
       const id = Number(argument);
-      const item = await metItem(id);
-      if (item.isPublicDomain !== true || !item.primaryImage) {
+      const signal = action === 'details' ? AbortSignal.timeout?.(12000) : undefined;
+      const item = await metItem(id, signal);
+      if (item.isPublicDomain !== true || (action === 'download' && !item.primaryImage)) {
         throw new Error('Artwork is unavailable for download.');
       }
-      write(`library/met-${id}.jpg`, await imageBytes(item.primaryImage));
+      if (action === 'download') write(`library/met-${id}.jpg`, await imageBytes(item.primaryImage));
+      try {
+        const subjects = (Array.isArray(item.tags) ? item.tags : []).map(tag => tag?.term).filter(Boolean).slice(0, 3);
+        const fields = [item.title, item.artistDisplayName, item.objectDate, item.medium,
+          item.objectName, item.culture || item.country, subjects.join(', ')];
+        write(`library/met-${id}.tsv`, fields.map(clean).join('\t'));
+      } catch (error) {
+        if (action === 'details') throw error;
+        console.warn('Could not save artwork details.');
+      }
       return id;
     }
     if (action !== 'search') throw new Error('Unknown artwork request.');

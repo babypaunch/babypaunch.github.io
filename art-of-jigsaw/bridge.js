@@ -1,4 +1,4 @@
-import { createMet } from './met.js?v=1';
+import { createMet } from './met.js?v=3';
 import PocketBase from './pocketbase.es.mjs';
 import { installNavigation, pixelRatioFor } from './navigation.mjs?v=6';
 
@@ -261,6 +261,20 @@ async function poll() {
 }
 
 setInterval(poll, 100);
+// Catalogue lookups must not occupy the sign-in, puzzle or import mailbox.
+setInterval(async () => {
+  const request = read('web-details-request.tsv');
+  if (!request) return;
+  remove('web-details-request.tsv');
+  try {
+    if (!/^details\t[0-9]+$/.test(request)) throw new Error('Invalid artwork ID.');
+    const id = await met(request);
+    result('details', 'details', true, id);
+    syncSavedData();
+  } catch {
+    result('details', 'details', false);
+  }
+}, 100);
 let syncing = false;
 let nextSync = 0;
 function syncSavedData() {
