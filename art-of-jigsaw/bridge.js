@@ -1,3 +1,4 @@
+import { createMet } from './met.js?v=1';
 import PocketBase from './pocketbase.es.mjs';
 import { installNavigation, pixelRatioFor } from './navigation.mjs?v=6';
 
@@ -12,15 +13,6 @@ if (localPreview) {
 const gateUrl = localPreview
   ? `${location.origin}/__aoj/gate/game/art-of-jigsaw/jigsaw/pieces`
   : 'https://gate.babypaunch.com/game/art-of-jigsaw/jigsaw/pieces';
-const metUrl = localPreview
-  ? `${location.origin}/__aoj/met`
-  : 'https://collectionapi.metmuseum.org/public/collection/v1';
-const metSearchUrl = localPreview
-  ? `${metUrl}/search`
-  : 'https://collectionapi.metmuseum.org/public/collection/v1.1/search';
-const metImageUrl = (url) => localPreview
-  ? `${metUrl}/image?url=${encodeURIComponent(url)}`
-  : `https://gate.babypaunch.com/game/art-of-jigsaw/met/image?url=${encodeURIComponent(url)}`;
 const signIn = document.getElementById('signin');
 const photoPicker = document.getElementById('photo-picker');
 const photoFile = document.getElementById('photo-file');
@@ -248,77 +240,10 @@ async function gate(request) {
   result('gate', action, true);
 }
 
-const MET_PREVIEW_BATCH = 12;
-const metItems = new Map();
-
-async function metItem(id) {
-  if (metItems.has(id)) return metItems.get(id);
-  const response = await fetch(`${metUrl}/objects/${id}`);
-  if (!response.ok) throw new Error(`The Met returned ${response.status}.`);
-  const item = await response.json();
-  if (item.objectID !== id) throw new Error('Invalid artwork response.');
-  metItems.set(id, item);
-  if (metItems.size > 256) metItems.delete(metItems.keys().next().value);
-  return item;
-}
-
-async function met(request) {
-  const [action, argument] = request.split('\t');
-  if (action === 'download') {
-    const id = Number(argument);
-    if (!Number.isSafeInteger(id) || id <= 0) throw new Error('Invalid artwork ID.');
-    const item = await metItem(id);
-    if (item.objectID !== id || item.isPublicDomain !== true || !item.primaryImage) {
-      throw new Error('Artwork is unavailable for download.');
-    }
-    const imageResponse = await fetch(metImageUrl(item.primaryImage));
-    if (!imageResponse.ok) throw new Error('Artwork image could not be downloaded.');
-    write(`library/met-${id}.jpg`, new Uint8Array(await imageResponse.arrayBuffer()));
-    result('met', action, true, id);
-    return;
-  }
-  if (action !== 'search') throw new Error('Unknown artwork request.');
-  const offset = Number(argument);
-  const query = (read('met-query.txt') || '').trim();
-  const installed = new Set((read('met-fixed-ids.txt') || '').split(/\s+/));
-  const entries = (read('library.tsv') || '').split('\n');
-  for (const entry of entries) if (entry.startsWith('met\t')) installed.add(entry.split('\t')[1]);
-  const lines = [];
-  let next = offset;
-  let total = 0;
-  let checked = 0;
-  while (lines.length < MET_PREVIEW_BATCH && checked < MET_PREVIEW_BATCH * 2 && next < 10000) {
-    const params = new URLSearchParams({ hasImages: 'true', offset: String(next), limit: '100' });
-    if (query) params.set('q', query); else params.set('isHighlight', 'true');
-    const pageResponse = await fetch(`${metSearchUrl}?${params}`);
-    if (!pageResponse.ok) throw new Error(`The Met returned ${pageResponse.status}.`);
-    const page = await pageResponse.json();
-    total = page.total || 0;
-    if (!page.objectIDs?.length) break;
-    for (const id of page.objectIDs) {
-      if (lines.length >= MET_PREVIEW_BATCH || checked >= MET_PREVIEW_BATCH * 2) break;
-      next += 1;
-      if (installed.has(String(id))) continue;
-      checked += 1;
-      try {
-        const item = await metItem(id);
-        if (!item.isPublicDomain || !item.primaryImage || !item.primaryImageSmall) continue;
-        const thumbnail = `cache/met-${id}.jpg`;
-        if (!fs().analyzePath(path(thumbnail)).exists) {
-          const imageResponse = await fetch(metImageUrl(item.primaryImageSmall));
-          if (!imageResponse.ok) continue;
-          write(thumbnail, new Uint8Array(await imageResponse.arrayBuffer()));
-        }
-        lines.push([id, clean(item.title) || 'Untitled', clean(item.artistDisplayName) || '-'].join('\t'));
-        installed.add(String(id));
-      } catch { /* skip unavailable objects */ }
-    }
-    if (next >= total) break;
-  }
-  write('met-results.tsv', lines.join('\n'));
-  write('met-page.tsv', `${total}\t${next}`);
-  result('met', action, true);
-}
+const met = createMet({
+  read, write, clean, exists: name => fs().analyzePath(path(name)).exists,
+  localBase: localPreview && `${location.origin}/__aoj/met`,
+});
 
 async function poll() {
   if (busy || !fs()) return;
@@ -328,8 +253,10 @@ async function poll() {
   remove(`web-${kind}-request.tsv`);
   const action = request.split('\t')[0];
   busy = true;
-  try { await (kind === 'gate' ? gate(request) : met(request)); }
-  catch (error) { result(kind, action, false, error.message); }
+  try {
+    if (kind === 'gate') await gate(request);
+    else result(kind, action, true, await met(request));
+  } catch (error) { result(kind, action, false, error.message); }
   finally { busy = false; }
 }
 
