@@ -5,7 +5,8 @@
       "namespace": "android_app",
       "package_name": "com.babypaunch.artofjigsaw",
       "sha256_cert_fingerprints": [
-        "D2:88:E4:D1:56:DA:9D:DF:29:31:C3:1A:A7:92:4A:4B:A7:F9:6B:3B:B0:B1:48:55:04:0F:12:9B:C8:0A:54:16"
+        "D2:88:E4:D1:56:DA:9D:DF:29:31:C3:1A:A7:92:4A:4B:A7:F9:6B:3B:B0:B1:48:55:04:0F:12:9B:C8:0A:54:16",
+        "11:1D:1E:1D:17:40:15:EA:2F:66:AB:E3:25:30:AA:2A:20:57:E3:40:06:81:C6:E9:E7:76:D5:82:A3:DB:0E:49"
       ]
     }
   }
