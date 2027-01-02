@@ -192,6 +192,12 @@ for (const url of [
   '/en/policies/babypaunch-account/privacy/',
   '/policies/art-of-jigsaw/privacy/',
   '/en/policies/art-of-jigsaw/privacy/',
+  '/policies/solipet/privacy/',
+  '/en/policies/solipet/privacy/',
+  '/support/art-of-jigsaw/',
+  '/en/support/art-of-jigsaw/',
+  '/support/solipet/',
+  '/en/support/solipet/',
   '/policies/battle-gate/community/',
   '/en/policies/battle-gate/community/',
   '/policies/battle-gate/privacy/',
@@ -228,7 +234,7 @@ assert.equal(socialImage.readUInt32BE(16), 1200, 'social image: width');
 assert.equal(socialImage.readUInt32BE(20), 630, 'social image: height');
 
 const policyData = fs.readFileSync(path.join(__dirname, '..', '_data', 'policies.yml'), 'utf8');
-for (const project of ['color-jamo', 'babypaunch', 'babypaunch-account', 'battle-gate', 'art-of-jigsaw', 'laftel-mania', 'netflix-mania', 'chord-sketch', 'echo-note', 'rehearsal-mp3-player', 'anydocs']) {
+for (const project of ['color-jamo', 'babypaunch', 'babypaunch-account', 'battle-gate', 'art-of-jigsaw', 'solipet', 'laftel-mania', 'netflix-mania', 'chord-sketch', 'echo-note', 'rehearsal-mp3-player', 'anydocs']) {
   assert.ok(policyData.includes(`slug: ${project}`), `policies.yml: ${project}`);
 }
 
@@ -239,6 +245,8 @@ for (const relative of [
   'en/policies/babypaunch-account/privacy/index.html',
   'policies/art-of-jigsaw/privacy/index.html',
   'en/policies/art-of-jigsaw/privacy/index.html',
+  'policies/solipet/privacy/index.html',
+  'en/policies/solipet/privacy/index.html',
   'policies/battle-gate/community/index.html',
   'en/policies/battle-gate/community/index.html',
   'policies/battle-gate/privacy/index.html',
@@ -335,6 +343,17 @@ for (const prefix of ['', 'en/']) {
   }
   assert.ok(battle.includes(`href="/${prefix}policies/art-of-jigsaw/privacy/"`));
   const solo = fs.readFileSync(path.join(siteRoot, prefix, 'policies/art-of-jigsaw/privacy/index.html'), 'utf8');
+  for (const game of ['art-of-jigsaw', 'solipet']) {
+    const privacy = fs.readFileSync(path.join(siteRoot, prefix, 'policies', game, 'privacy/index.html'), 'utf8');
+    const help = fs.readFileSync(path.join(siteRoot, prefix, 'support', game, 'index.html'), 'utf8');
+    for (const term of ['Android', 'AdMob', 'UMP', '2027-01-02', 'id="data-deletion"', 'mailto:babypaunch@gmail.com']) {
+      assert.ok(privacy.includes(term), game + ' policy ' + term);
+    }
+    assert.ok(privacy.includes('/' + prefix + 'support/' + game + '/#data-deletion'));
+    assert.ok(help.includes('/' + prefix + 'policies/' + game + '/privacy/'));
+    assert.ok(help.includes('id="data-deletion"') && help.includes('mailto:babypaunch@gmail.com'));
+    if (game === 'art-of-jigsaw') assert.ok(help.includes('account%20and%20data%20deletion'));
+  }
   for (const value of ['Windows', 'LÖVE', 'auth.babypaunch.com', 'gate.babypaunch.com', 'id="data-deletion"', '#game-art-of-jigsaw']) {
     assert.ok(solo.includes(value), `AOJ single policy: ${value}`);
   }

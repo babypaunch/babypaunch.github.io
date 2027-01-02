@@ -8,14 +8,37 @@ alternate_ko: /policies/art-of-jigsaw/privacy/
 alternate_en: /en/policies/art-of-jigsaw/privacy/
 ---
 <main id="main" class="page-shell privacy-shell">
-  <p class="eyebrow" lang="en">Privacy · Art Of Jigsaw</p><h1>Art Of Jigsaw Single-player Privacy Policy</h1><p class="page-intro">This describes sign-in, images, and storage in the web single-player and Windows LÖVE editions. Local execution still uses the internet for authentication, piece generation, and artwork searches.</p>
-  <article class="article-body"><p><strong>First effective: October 21, 2026</strong><br><strong>Last revised: October 21, 2026</strong></p>
-    <h2>Scope and co-op edition</h2><p>This policy covers the Art Of Jigsaw web single-player and original or adaptive Windows LÖVE editions. Battle Gate co-op rooms and shared photos are covered by the <a href="/en/policies/battle-gate/privacy/#game-art-of-jigsaw">Battle Gate AOJ co-op policy</a>. Selecting a personal photo in single-player does not by itself share it with a co-op room.</p>
-    <h2>Sign-in and server requests</h2><p>Google sign-in and BabyPaunch Account (auth.babypaunch.com) verify your account. The game does not receive your Google password. See the <a href="/en/policies/babypaunch-account/privacy/">BabyPaunch Account policy</a> for account processing. Access Gate (gate.babypaunch.com) receives an authentication token and puzzle parameters such as grid and image dimensions and returns piece paths from Logic Hub. Single-player personal image files are not included in this generation request.</p>
-    <h2>Information stored on your device</h2><p>Game copies of selected personal photos, imported artwork and previews, image lists, puzzle progress, scores, language preferences, and sign-in state are stored on your device. PC editions use the LÖVE user save directory; the web edition uses browser storage. Original PC, adaptive comparison, web, and co-op storage may be separate. Authentication tokens are stored, so sign out and remove saved data on shared devices.</p>
-    <h2>Artwork, external services, and access logs</h2><p>Met searches may send search terms and request information to <a href="https://www.metmuseum.org/information/terms-and-conditions">The Metropolitan Museum of Art</a>. Image requests may pass through Access Gate. Authentication, hosting, and proxy services may retain access logs including IP addresses, paths, times, and errors. The game code has no advertising SDK, payments, or behavioral analytics SDK. Shared parts of the BabyPaunch hosting website follow the separate <a href="/en/policies/babypaunch/privacy/">website policy</a>.</p>
-    <h2 id="data-deletion">Retention and deletion</h2><p>In-game image deletion, new puzzle, and completion actions can remove associated images or progress. To remove all local data, close the app and delete its LÖVE user save directory or the browser site storage. Deleting web or PC data does not automatically delete data on other devices or the account server. For BabyPaunch Account deletion, follow the shared account policy.</p>
-    <h2>Contact and changes</h2><p>Privacy and deletion requests: <a href="mailto:babypaunch@gmail.com?subject=Art%20Of%20Jigsaw%20privacy">babypaunch@gmail.com</a>. Do not send passwords, tokens, or original personal photos. We update this policy when authentication, transfers, or storage changes.</p>
-    <h2>Revision history</h2><div class="data-cards data-cards-compact"><section class="data-card"><h3><time datetime="2026-10-21">2026-10-21</time></h3><p>First publication for the single-player web and Windows editions</p></section></div>
+  <p class="eyebrow" lang="en">Privacy · Art Of Jigsaw</p>
+  <h1>Art Of Jigsaw Single-player Privacy Policy</h1>
+  <p class="page-intro">How BabyPaunch handles sign-in, images, puzzle saves and advertising in the Android, web and Windows single-player editions.</p>
+  <article class="article-body">
+    <p><strong>First effective: 21 October 2026</strong><br><strong>Last revised: 2 January 2027</strong></p>
+    <h2 id="scope">Scope</h2>
+    <p>This policy covers Art Of Jigsaw single-player by BabyPaunch. Sign-in and puzzle generation require internet access. Rooms and shared photos are covered by the <a href="/en/policies/battle-gate/privacy/#game-art-of-jigsaw">Battle Gate co-op policy</a>.</p>
+    <h2 id="account">Sign-in and puzzle generation</h2>
+    <p>When you sign in with Google, BabyPaunch Account (auth.babypaunch.com) uses an account identifier, email address and, if supplied, a name and profile image to manage the account. The game uses an authentication token and does not receive your Google password. See the <a href="/en/policies/babypaunch-account/privacy/">account policy</a>.</p>
+    <p>Access Gate (gate.babypaunch.com) receives the token, row and column counts and image dimensions to return piece outlines from Logic Hub. The request contains neither your original photo nor its game copy. Authentication and network requests use HTTPS.</p>
+    <h2 id="local">Images, progress and rewards</h2>
+    <p>The game stores copies of selected photos, artwork and notes, collection entries, progress, scores, settings and sign-in state locally. The web edition uses browser storage, Windows uses the LÖVE save folder and Android uses app storage. These saves do not sync automatically across devices.</p>
+    <p>On Android, remaining rewards are kept on the device separately for each account. The app also saves the last interstitial or reward date locally to apply the daily limit.</p>
+    <h2 id="artwork">Artwork searches and access logs</h2>
+    <p>When you search for or import art, The Metropolitan Museum of Art API and image servers may receive your search terms, artwork IDs, IP address and related request details. Authentication, proxy and hosting services may keep IP addresses, paths, timestamps and errors for as long as necessary for security and troubleshooting.</p>
+    <h2 id="ads">Android ads and your choices</h2>
+    <p>We use Google AdMob and the User Messaging Platform (UMP). When ad requests are allowed, the Google Mobile Ads SDK may collect and share information with Google and its partners for advertising, analytics and fraud prevention. This can include IP address (used to estimate general location), launches, taps, video views, crash and performance diagnostics, advertising ID and app set ID.</p>
+    <p>Review the consent prompt where applicable. When privacy options are required, the information button next to the banner reopens them. You can also manage the advertising ID in device settings. Data is transmitted over encrypted connections. See <a href="https://policies.google.com/privacy?hl=en">Google’s Privacy Policy</a> for its processing and retention practices.</p>
+    <p>Android has a banner on the selection screen, at most one daily interstitial when returning from a finished puzzle, and optional rewarded ads from the light bulb. The mini map and board hint do not require watching ads.</p>
+    <h2 id="data-deletion">Retention and deletion</h2>
+    <p>Local data may remain until replaced or removed in the game or until you clear app data, site storage or the save folder. Signing out leaves local records and the account intact. Account information is retained while you use the service. We verify ownership before handling deletion requests.</p>
+    <p>See <a href="/en/support/art-of-jigsaw/#data-deletion">how to request account and data deletion and clear device storage</a>.</p>
+    <h2 id="links">External pages and changes</h2>
+    <p>The <a href="/en/policies/babypaunch/privacy/">BabyPaunch website policy</a> applies when you visit our support site. We update this page and its revision history if our data practices change.</p>
+    <h2 id="contact">Contact</h2>
+    <p>For help, access, correction or deletion, contact BabyPaunch at <a href="mailto:babypaunch@gmail.com?subject=Art%20Of%20Jigsaw%20support">babypaunch@gmail.com</a>. Do not include passwords, tokens or personal photos.</p>
+    <p><a href="/en/support/art-of-jigsaw/">Help and data deletion</a> · <a href="/en/policies/">BabyPaunch policies</a></p>
+    <h2>Revision history</h2>
+    <div class="data-cards data-cards-compact">
+      <section class="data-card"><h3><time datetime="2027-01-02">2027-01-02</time></h3><p>Added Android ads, rewards, device storage and the account deletion path.</p></section>
+      <section class="data-card"><h3><time datetime="2026-10-21">2026-10-21</time></h3><p>Initial policy for the single-player web and Windows editions.</p></section>
+    </div>
   </article>
 </main>

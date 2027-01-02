@@ -106,11 +106,11 @@
     ko: Art Of Jigsaw 싱글
     en: Art Of Jigsaw Single-player
   type:
-    ko: 웹·Windows 로컬 퍼즐
-    en: Web and Windows local puzzle
+    ko: Android·웹·Windows 퍼즐
+    en: Android, web and Windows puzzle
   description:
-    ko: 싱글판의 로그인·로컬 사진·게임 저장과 협동판 경계를 안내합니다.
-    en: Covers single-player sign-in, local images and saves, separate from co-op.
+    ko: 로그인, 사진, 도감, Android 광고·보상과 계정 삭제를 안내합니다.
+    en: Sign-in, local photos, collections, Android ads, rewards and account deletion.
   documents:
     - label:
         ko: 개인정보처리방침·로컬 데이터 삭제
@@ -118,6 +118,36 @@
       url:
         ko: /policies/art-of-jigsaw/privacy/
         en: /en/policies/art-of-jigsaw/privacy/
+    - label:
+        ko: 게임 지원 및 계정 삭제
+        en: Game support and account deletion
+      url:
+        ko: /support/art-of-jigsaw/
+        en: /en/support/art-of-jigsaw/
+
+- slug: solipet
+  name:
+    ko: Solipet
+    en: Solipet
+  type:
+    ko: Android 카드 게임
+    en: Android card game
+  description:
+    ko: 반려동물 솔리테어의 기기 내 기록, 일일 보상과 하단 광고를 안내합니다.
+    en: Local saves, daily rewards and banner ads in the pet solitaire game.
+  documents:
+    - label:
+        ko: 개인정보처리방침
+        en: Privacy policy
+      url:
+        ko: /policies/solipet/privacy/
+        en: /en/policies/solipet/privacy/
+    - label:
+        ko: 게임 지원 및 데이터 삭제
+        en: Game support and data deletion
+      url:
+        ko: /support/solipet/
+        en: /en/support/solipet/
 
 - slug: laftel-mania
   name:

@@ -27,7 +27,16 @@ pages:
     description: Google 로그인과 공용 계정, Art Of Jigsaw 퍼즐 요청의 개인정보 처리를 안내합니다.
   art_of_jigsaw_privacy:
     title: "Art Of Jigsaw 싱글 개인정보처리방침"
-    description: "웹 싱글판과 Windows LÖVE 로컬 실행판의 로그인·이미지·저장 정보를 안내합니다. 로컬 실행도 인증·퍼즐 생성·미술품 검색에는 인터넷을 사용합니다."
+    description: "Android·웹·Windows 싱글판에서 로그인 정보, 사진, 퍼즐 기록과 광고 데이터를 처리하는 방법을 안내합니다."
+  solipet_privacy:
+    title: "Solipet 개인정보처리방침"
+    description: "Solipet의 기기 내 게임 기록, Android 배너 광고, 삭제 방법과 문의처를 안내합니다."
+  art_of_jigsaw_support:
+    title: "Art Of Jigsaw 지원 및 계정 삭제"
+    description: "미술 작품이나 내 사진을 퍼즐로 맞춰 보세요. Android 싱글판 이용법과 BabyPaunch 계정 및 게임 데이터 삭제 방법을 안내합니다."
+  solipet_support:
+    title: "Solipet 이용 안내 및 지원"
+    description: "고양이와 강아지 카드로 즐기는 솔리테어입니다. 카드 이동, 하루 첫 승리 보상과 기록 관리 방법을 알아보세요."
   battle_gate_community:
     title: "Battle Gate 이용정책·신고·차단"
     description: "방 제목과 공유 사진을 포함한 사용자 콘텐츠의 허용 범위와 신고·차단 방법입니다."
