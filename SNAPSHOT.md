@@ -3,20 +3,20 @@
 - 최종 갱신일: 2027-01-02 KST
 - 상태: 검증됨
 - 기준 브랜치: main
-- 기준 commit: 429337a 위에 Google Play 게임용 공식 지원·정책 경로 추가
-- 현재 판단: Art Of Jigsaw 싱글 및 Solipet의 한국어·영어 지원·삭제와 개인정보처리방침은 babypaunch.com에서 제공한다. 기존 웹 게임과 협동 서비스는 변경하지 않았다.
+- 기준 commit: 18388e3 (Solipet 4379b47 웹 빌드)
+- 현재 판단: 한국어와 영어 홈페이지에서 Solipet을 바로 시작할 수 있다. 게임 경로는 [/solipet/](https://babypaunch.com/solipet/)이다.
 
 ## 마지막 완료 작업
 
-AOJ의 기존 정책 주소와 최초 시행일을 유지하고 Android의 로그인·보상·광고와 계정 삭제 절차를 보완했다. Solipet은 기기 내 저장 및 Android 광고, 데이터 삭제와 실제 조작 방법을 안내한다. 두 게임에 지원 주소를 추가했다.
+홈페이지와 디자인 미리보기의 기존 앱 목록, 지원 페이지에 한국어와 영어 실행 링크를 추가했다. 브라우저 저장 범위와 삭제 시 주의 사항을 두 언어로 안내한다. AOJ와 Battle Gate는 그대로 유지했다.
 
 ## 변경 파일
 
-_data/{policies,ko,en}.yml, _tests/site-quality.test.js, 두 언어의 policies/{art-of-jigsaw,solipet}/privacy/와 support/{art-of-jigsaw,solipet}/, SNAPSHOT.md.
+solipet/, _data/ko.yml, _data/en.yml, support/solipet/, en/support/solipet/, policies/solipet/, en/policies/solipet/, _tests/app-groups.test.js, _tests/site-quality.test.js, README.md.
 
 ## 검증 결과
 
-Jekyll 3.8 빌드와 site-quality 85개 페이지 검사 통과. 공용 정책·지원 레이아웃을 재사용하고 사이트맵, 두 언어의 링크, 날짜, 광고 및 삭제 항목을 검증했다.
+Jekyll 3.8 빌드와 전체 Node 검사 통과. 86개 페이지와 15개 번역 쌍 확인. GitHub Pages 빌드 완료 후 공개 홈페이지와 지원 페이지의 두 언어별 링크, 게임 진입점 3개, 런처 버전과 나머지 6개 파일의 해시 일치, WebAssembly 응답 형식을 확인했다.
 
 ## 차단 요소
 
@@ -24,7 +24,7 @@ Jekyll 3.8 빌드와 site-quality 85개 페이지 검사 통과. 공용 정책·
 
 ## 다음 작업 하나
 
-공개된 두 언어의 정책 및 지원 경로와 앱의 링크가 일치하는지 확인한다.
+실제 브라우저에서 첫 판과 새로고침 후 저장 내역을 확인한다.
 
 ## 사용자에게 필요한 작업
 
@@ -32,4 +32,4 @@ Jekyll 3.8 빌드와 site-quality 85개 페이지 검사 통과. 공용 정책·
 
 ## 경고
 
-Google Play의 앱 제출·심사·공개는 별도 작업이다. 실제 출시 전 Play 앱 서명 인증서와 AOJ의 디지털 애셋 링크를 대조한다.
+실제 브라우저 화면·터치는 확인하지 않았다. 브라우저 사이트 데이터 제거 시 이 도메인의 다른 게임 저장 내역도 지워질 수 있다.
