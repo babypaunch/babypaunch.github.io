@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Solipet · BabyPaunch</title>
+  <meta name="description" content="고양이와 강아지 카드로 즐기는 한 장 뽑기 솔리테어. Play draw-one Klondike with cats and dogs.">
+  <link rel="canonical" href="https://babypaunch.com/solipet/">
+  <link rel="icon" href="icon.png">
+  <link rel="preload" as="fetch" href="love.wasm" crossorigin>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; height: 100vh; height: 100dvh;
+      color: #fff8e6; background: #174f46;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+    main {
+      display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center;
+      height: 100%; position: relative; overflow: hidden;
+    }
+    canvas {
+      display: block; width: 100% !important; height: auto !important; min-width: 0;
+      max-width: calc((100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 19 / 22);
+      max-width: calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 19 / 22);
+      aspect-ratio: 19/22; touch-action: none; user-select: none; outline-offset: -3px;
+    }
+    canvas:focus-visible { outline: 2px solid #ffe293; }
+    #loading { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; background: #174f46; }
+    #loading[hidden], a[hidden] { display: none; }
+    #loading img { width: min(22vw, 112px); border-radius: 24%; }
+    a { color: inherit; padding: .6em; }
+    #notice { position: absolute; top: 0; max-width: 96%; padding: .5rem 1rem; margin: 0; background: #123730; pointer-events: none; }
+    #notice:empty { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas id="canvas" width="1140" height="1320" tabindex="0" aria-label="Solipet"></canvas>
+    <div id="loading">
+      <img src="icon.png" alt="Solipet">
+      <p id="status" role="status">게임을 불러오는 중… · Loading…</p>
+      <a id="retry" href="" hidden>다시 시도 · Retry</a>
+      <noscript>JavaScript를 켜 주세요. Please enable JavaScript.</noscript>
+    </div>
+    <p id="notice" role="status"></p>
+  </main>
+  <script src="love.js?v=20bd9e2cee14d345"></script>
+  <script src="launch.js?v=43951d97e4117c60"></script>
+</body>
+</html>

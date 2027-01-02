@@ -33,6 +33,20 @@ for (const file of htmlFiles) {
     continue;
   }
 
+  if (label.replaceAll('\\', '/') === 'solipet/index.html') {
+    const dir = path.dirname(file);
+    assert.match(html, /<canvas id="canvas"[^>]+aria-label="Solipet"/);
+    assert.match(html, /href="https:\/\/babypaunch\.com\/solipet\/"/);
+    const version = name => require('node:crypto').createHash('sha256')
+      .update(fs.readFileSync(path.join(dir, name))).digest('hex').slice(0, 16);
+    for (const name of ['love.js', 'launch.js']) assert.ok(html.includes(`src="${name}?v=${version(name)}"`));
+    const launch = fs.readFileSync(path.join(dir, 'launch.js'), 'utf8');
+    assert.ok(launch.includes(`game.data?v=${version('game.data')}`));
+    assert.ok(WebAssembly.validate(fs.readFileSync(path.join(dir, 'love.wasm'))));
+    assert.doesNotMatch(html, /<table\b|adsbygoogle|googletagmanager/);
+    continue;
+  }
+
   if (label.replaceAll('\\', '/') === 'art-of-jigsaw/index.html') {
     assert.match(html, /<canvas id="canvas"[^>]+aria-label="Art Of Jigsaw game"/);
     assert.match(html, /arguments: \['\.\/game\.love'\]/);

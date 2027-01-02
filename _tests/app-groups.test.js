@@ -67,6 +67,11 @@ for (const route of ['index.html', 'en/index.html', 'design/index.html', 'en/des
     assert.ok(html.includes(`https://play.google.com/store/apps/details?id=com.babypaunch.${packageName}`));
   }
   assert.match(html, /href="\/art-of-jigsaw\/"[^>]*>(?:게임하기|Play)<span/);
+  const english = route.startsWith('en/');
+  const play = `href="/solipet/?lang=${english ? 'en' : 'ko'}"`;
+  assert.ok(html.includes(play), route);
+  const help = path.join(__dirname, '..', '_site', english ? 'en' : '', 'support/solipet/index.html');
+  assert.ok(fs.readFileSync(help, 'utf8').includes(play));
   assert.match(html, /href="https:\/\/battle-gate\.babypaunch\.com\/"[^>]*>(?:게임 포털 열기|Open game portal)<span/);
   assert.doesNotMatch(html, /\{\{|\{%/);
 }

@@ -119,6 +119,11 @@ home:
       status: 사용 가능
       action: 게임하기
       url: /art-of-jigsaw/
+    - name: Solipet
+      description: 고양이와 강아지 카드로 즐기는 솔리테어입니다. 로그인 없이 한 판 시작하고 오늘의 첫 승리로 정원을 꾸며 보세요.
+      status: 사용 가능
+      action: 게임하기
+      url: /solipet/?lang=ko
     - name: Battle Gate
       description: Google 계정으로 로그인하고 방을 만들거나 초대 코드로 참여하는 게임 포털. Art Of Jigsaw 협동 퍼즐을 함께 즐길 수 있습니다.
       status: 사용 가능

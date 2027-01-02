@@ -119,6 +119,11 @@ home:
       status: Available
       action: Play
       url: /art-of-jigsaw/
+    - name: Solipet
+      description: Play Klondike with cats and dogs. Start without signing in and earn garden decorations with your first win of the day.
+      status: Available
+      action: Play
+      url: /solipet/?lang=en
     - name: Battle Gate
       description: A game portal where you can sign in with Google, create a room, or join with an invite code to play Art Of Jigsaw together.
       status: Available
