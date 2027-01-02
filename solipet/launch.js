@@ -58,7 +58,7 @@ function connectStorage(fs) {
 }
 
 async function startGame() {
-  const response = await fetch('game.data?v=c71ca140ebcdbf70');
+  const response = await fetch('game.data?v=25868ef2dca5c0cc');
   if (!response.ok) throw Error('Game download failed');
   const data = new Uint8Array(await response.arrayBuffer());
   const options = {
